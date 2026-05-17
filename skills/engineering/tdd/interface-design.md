@@ -4,25 +4,25 @@ Good interfaces make testing natural:
 
 1. **Accept dependencies, don't create them**
 
-   ```typescript
+   ```kotlin
    // Testable
-   function processOrder(order, paymentGateway) {}
+   fun processOrder(order: Order, paymentGateway: PaymentGateway) {}
 
    // Hard to test
-   function processOrder(order) {
-     const gateway = new StripeGateway();
+   fun processOrder(order: Order) {
+     val gateway = StripeGateway()
    }
    ```
 
 2. **Return results, don't produce side effects**
 
-   ```typescript
+   ```kotlin
    // Testable
-   function calculateDiscount(cart): Discount {}
+   fun calculateDiscount(cart: Cart): Discount {}
 
    // Hard to test
-   function applyDiscount(cart): void {
-     cart.total -= discount;
+   fun applyDiscount(cart: Cart) {
+     cart.total -= discount
    }
    ```
 

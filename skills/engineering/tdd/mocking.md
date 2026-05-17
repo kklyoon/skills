@@ -21,16 +21,16 @@ At system boundaries, design interfaces that are easy to mock:
 
 Pass external dependencies in rather than creating them internally:
 
-```typescript
+```kotlin
 // Easy to mock
-function processPayment(order, paymentClient) {
-  return paymentClient.charge(order.total);
+fun processPayment(order: Order, paymentClient: PaymentClient): PaymentResult {
+  return paymentClient.charge(order.total)
 }
 
 // Hard to mock
-function processPayment(order) {
-  const client = new StripeClient(process.env.STRIPE_KEY);
-  return client.charge(order.total);
+fun processPayment(order: Order): PaymentResult {
+  val client = StripeClient(System.getenv("STRIPE_KEY"))
+  return client.charge(order.total)
 }
 ```
 
@@ -38,18 +38,18 @@ function processPayment(order) {
 
 Create specific functions for each external operation instead of one generic function with conditional logic:
 
-```typescript
+```kotlin
 // GOOD: Each function is independently mockable
-const api = {
-  getUser: (id) => fetch(`/users/${id}`),
-  getOrders: (userId) => fetch(`/users/${userId}/orders`),
-  createOrder: (data) => fetch('/orders', { method: 'POST', body: data }),
-};
+interface Api {
+  fun getUser(id: String): Response
+  fun getOrders(userId: String): Response
+  fun createOrder(data: OrderData): Response
+}
 
 // BAD: Mocking requires conditional logic inside the mock
-const api = {
-  fetch: (endpoint, options) => fetch(endpoint, options),
-};
+interface Api {
+  fun fetch(endpoint: String, options: RequestOptions): Response
+}
 ```
 
 The SDK approach means:

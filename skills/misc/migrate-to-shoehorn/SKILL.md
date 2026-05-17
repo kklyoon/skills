@@ -29,69 +29,71 @@ npm i @total-typescript/shoehorn
 
 Before:
 
-```ts
-type Request = {
-  body: { id: string };
-  headers: Record<string, string>;
-  cookies: Record<string, string>;
+```kotlin
+data class Request(
+  val body: BodyId,
+  val headers: Map<String, String>,
+  val cookies: Map<String, String>
   // ...20 more properties
-};
+)
 
-it("gets user by id", () => {
+@Test
+fun `gets user by id`() {
   // Only care about body.id but must fake entire Request
-  getUser({
-    body: { id: "123" },
-    headers: {},
-    cookies: {},
+  getUser(Request(
+    body = BodyId("123"),
+    headers = emptyMap(),
+    cookies = emptyMap()
     // ...fake all 20 properties
-  });
-});
+  ))
+}
 ```
 
 After:
 
-```ts
-import { fromPartial } from "@total-typescript/shoehorn";
+```kotlin
+import com.example.shoehorn.fromPartial
 
-it("gets user by id", () => {
+@Test
+fun `gets user by id`() {
   getUser(
-    fromPartial({
-      body: { id: "123" },
-    }),
-  );
-});
+    fromPartial(
+      body = BodyId("123")
+    )
+  )
+}
 ```
 
 ### `as Type` → `fromPartial()`
 
 Before:
 
-```ts
-getUser({ body: { id: "123" } } as Request);
+```kotlin
+getUser(Request(body = BodyId("123")) as Request)
 ```
 
 After:
 
-```ts
-import { fromPartial } from "@total-typescript/shoehorn";
+```kotlin
+import com.example.shoehorn.fromPartial
 
-getUser(fromPartial({ body: { id: "123" } }));
+getUser(fromPartial(body = BodyId("123")))
 ```
 
 ### `as unknown as Type` → `fromAny()`
 
 Before:
 
-```ts
-getUser({ body: { id: 123 } } as unknown as Request); // wrong type on purpose
+```kotlin
+getUser(Request(body = BodyId(123)) as Any as Request) // wrong type on purpose
 ```
 
 After:
 
-```ts
-import { fromAny } from "@total-typescript/shoehorn";
+```kotlin
+import com.example.shoehorn.fromAny
 
-getUser(fromAny({ body: { id: 123 } }));
+getUser(fromAny(body = BodyId(123)))
 ```
 
 ## When to use each

@@ -57,17 +57,19 @@ Variants must be **structurally different** — different layout, different info
 
 Create a single switcher component on the route:
 
-```tsx
+```kotlin
 // pseudo-code — adapt to the project's framework
-const variant = searchParams.get('variant') ?? 'A';
-return (
-  <>
-    {variant === 'A' && <VariantA {...data} />}
-    {variant === 'B' && <VariantB {...data} />}
-    {variant === 'C' && <VariantC {...data} />}
-    <PrototypeSwitcher variants={['A','B','C']} current={variant} />
-  </>
-);
+val variant = searchParams.get("variant") ?: "A"
+return ComposeView(context).apply {
+    setContent {
+        when (variant) {
+            "A" -> VariantA(data)
+            "B" -> VariantB(data)
+            "C" -> VariantC(data)
+        }
+        PrototypeSwitcher(variants = listOf("A", "B", "C"), current = variant)
+    }
+}
 ```
 
 For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
